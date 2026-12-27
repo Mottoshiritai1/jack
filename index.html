@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ルートナビ カスタム v6.1</title>
+  <title>ルートナビ カスタム v6.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,9 +57,9 @@
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h1 class="font-black text-base sm:text-lg tracking-tight">ルートナビ カスタム</h1>
-            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">v6.1</span>
+            <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">v6.2</span>
           </div>
-          <p class="text-[10px] text-slate-400 hidden sm:block">ペン描画配置・有料優等（最高種別外）・環状運転・明示リンク専用</p>
+          <p class="text-[10px] text-slate-400 hidden sm:block">ペン描画配置・3種別（有料優等は最高外）・環状運転・明示リンク専用</p>
         </div>
       </div>
 
@@ -80,6 +80,7 @@
         <button type="button" onclick="confirmClearAll()" class="px-2.5 py-1.5 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-200 text-xs font-bold border border-rose-800">全削除</button>
       </div>
     </div>
+
     <!-- 変換ログステータスバー -->
     <div id="migration-status-bar" class="bg-slate-950/90 border-t border-slate-800 px-3 sm:px-6 py-1.5 text-[11px] text-slate-300 flex items-center justify-between gap-2">
       <span id="migration-log-text">起動中...</span>
@@ -100,12 +101,12 @@
           <label class="block text-xs font-bold text-slate-600 mb-1">到着駅</label>
           <input list="station-datalist" id="search-to-input" placeholder="例：豊橋" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
         </div>
-        <div class="md:col-span-4 flex gap-2">
-          <button type="button" onclick="swapSearchStations()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">入替</button>
-          <button type="button" onclick="runRouteSearch()" class="flex-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black shadow">ルート検索</button>
+        <div class="md:col-span-4 flex items-center gap-2">
+          <button type="button" onclick="swapSearchStations()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">入替</button>
+          <button type="button" onclick="runRouteSearch()" class="flex-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black">検索</button>
         </div>
-        <datalist id="station-datalist"></datalist>
       </div>
+      <datalist id="station-datalist"></datalist>
       <div id="search-results-container" class="space-y-3"></div>
     </section>
 
@@ -113,27 +114,27 @@
     <section id="view-map" class="hidden space-y-3">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" onclick="setMapMode('view')" id="map-mode-view" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">表示モード</button>
-          <button type="button" onclick="setMapMode('edit')" id="map-mode-edit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">編集モード</button>
-
-          <div id="map-edit-toolbar" class="hidden flex-wrap items-center gap-1.5 ml-2 pl-2 border-l border-slate-200">
-            <button type="button" onclick="setMapEditTool('move')" id="tool-move" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">移動</button>
-            <button type="button" onclick="setMapEditTool('pen')" id="tool-pen" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-pink-100 text-pink-800">ペン描画</button>
-            <button type="button" onclick="setMapEditTool('through')" id="tool-through" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">直通設定</button>
-            <button type="button" onclick="setMapEditTool('semi_through')" id="tool-semi_through" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800">半直通設定</button>
-            <button type="button" onclick="setMapEditTool('transfer')" id="tool-transfer" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800">乗換設定</button>
-            <button type="button" onclick="setMapEditTool('ring')" id="tool-ring" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 text-purple-800">環状設定</button>
-
-            <span class="text-[11px] font-bold text-slate-500 ml-1">範囲:</span>
-            <button type="button" onclick="setMoveScope('single')" id="scope-single" class="px-2 py-1 rounded text-xs font-bold bg-slate-900 text-white">単体</button>
-            <button type="button" onclick="setMoveScope('line')" id="scope-line" class="px-2 py-1 rounded text-xs font-bold bg-slate-100 text-slate-700">路線ごと</button>
-            <button type="button" onclick="toggleLinkedMove()" id="linked-move-btn" class="px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">連動: ON</button>
+          <button type="button" id="map-mode-view" onclick="setMapMode('view')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">表示モード</button>
+          <button type="button" id="map-mode-edit" onclick="setMapMode('edit')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">編集モード</button>
+          <div id="map-edit-toolbar" class="hidden items-center gap-1 flex-wrap">
+            <button type="button" id="tool-move" onclick="setMapEditTool('move')" class="px-2.5 py-1 rounded text-xs font-bold bg-slate-100 text-slate-800 ring-2 ring-indigo-500">移動</button>
+            <button type="button" id="tool-pen" onclick="setMapEditTool('pen')" class="px-2.5 py-1 rounded text-xs font-bold bg-pink-100 text-pink-900">ペン描画</button>
+            <button type="button" id="tool-through" onclick="setMapEditTool('through')" class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-900">直通</button>
+            <button type="button" id="tool-semi_through" onclick="setMapEditTool('semi_through')" class="px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-900">半直通</button>
+            <button type="button" id="tool-transfer" onclick="setMapEditTool('transfer')" class="px-2.5 py-1 rounded text-xs font-bold bg-sky-100 text-sky-900">乗換</button>
+            <button type="button" id="tool-ring" onclick="setMapEditTool('ring')" class="px-2.5 py-1 rounded text-xs font-bold bg-purple-100 text-purple-900">環状</button>
+            <span class="text-slate-300">|</span>
+            <button type="button" id="scope-single" onclick="setMoveScope('single')" class="px-2 py-1 rounded text-xs font-bold bg-slate-900 text-white">単体</button>
+            <button type="button" id="scope-line" onclick="setMoveScope('line')" class="px-2 py-1 rounded text-xs font-bold bg-slate-100 text-slate-700">路線ごと</button>
+            <button type="button" id="linked-move-btn" onclick="toggleLinkedMove()" class="px-2.5 py-1 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">連動: ON</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <select id="place-line-select" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"></select>
           <button type="button" onclick="placeExistingLineOnMap()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">既存路線を配置</button>
+          <select id="place-station-select" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white"></select>
+          <button type="button" onclick="placeExistingStationOnMap()" class="px-2.5 py-1.5 rounded-lg bg-indigo-700 text-white text-xs font-bold">既存駅を配置</button>
           <button type="button" onclick="confirmClearMapCanvas()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">配置クリア</button>
           <button type="button" onclick="zoomMap(-0.15)" class="px-2 py-1 rounded-lg border text-xs font-bold">-</button>
           <span id="map-zoom-label" class="text-xs font-mono font-bold">100%</span>
@@ -150,7 +151,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 乗車ナビ（TrainToDo風） ==================== -->
+    <!-- ==================== TAB 3: 乗車ナビ ==================== -->
     <section id="view-navi" class="hidden space-y-4">
       <div id="navi-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center text-sm text-slate-500 font-bold">
         ルート検索結果から「このルートで乗車する」を押すと、乗車ナビが開始されます。
@@ -171,12 +172,16 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <h2 class="font-black text-sm text-slate-900">種別マスタ（有料優等は最高種別外）</h2>
           <form onsubmit="addTrainType(event)" class="flex flex-wrap gap-1.5">
+            <input type="hidden" id="edit-type-id" value="">
             <input type="text" id="new-type-name" required placeholder="種別名（例：有料特急）" class="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
             <input type="color" id="new-type-color" value="#d97706" class="w-9 h-8 rounded border cursor-pointer">
-            <label class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">
-              <input type="checkbox" id="new-type-paid" class="accent-amber-600">有料優等
-            </label>
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">追加</button>
+            <select id="new-type-category" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-[11px] font-bold">
+              <option value="local">各駅停車種別</option>
+              <option value="express" selected>優等種別</option>
+              <option value="paid_express">有料優等種別</option>
+            </select>
+            <button type="submit" id="save-type-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">追加</button>
+            <button type="button" id="cancel-edit-type-btn" onclick="resetTypeEditForm()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">取消</button>
           </form>
           <div id="edit-types-list" class="space-y-1.5"></div>
         </div>
@@ -239,6 +244,18 @@
     </div>
   </div>
 
+  <!-- 新規路線入力モーダル（prompt代替） -->
+  <div id="line-name-modal" class="fixed inset-0 z-[85] hidden bg-slate-900/60 flex items-center justify-center p-4 pointer-events-auto">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <h4 class="font-black text-base text-slate-900">新規路線を作成</h4>
+      <input type="text" id="new-line-name-input" placeholder="路線名を入力" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeLineNameModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">キャンセル</button>
+        <button type="button" onclick="submitNewLineModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">作成</button>
+      </div>
+    </div>
+  </div>
+
   <!-- トースト通知 -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -285,7 +302,6 @@
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function getLineById(id) { return lines.find(l => l.id === id) || null; }
-    function getTypeById(id) { return trainTypes.find(t => t.id === id) || trainTypes[0] || BASE_LOCAL_TYPE; }
 
     function connLabel(type) {
       if (type === 'through') return { text: '直通', badgeCls: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
@@ -315,14 +331,20 @@
 
       const fallbackType = JSON.parse(JSON.stringify(BASE_LOCAL_TYPE));
       const normalizedTypes = Array.isArray(source.trainTypes) && source.trainTypes.length > 0
-        ? source.trainTypes.map((t, i) => ({
-            id: t.id || `type-${i}`,
-            name: t.name || '種別',
-            shortName: t.shortName || (t.name || '種').slice(0, 2),
-            color: t.color || '#475569',
-            category: t.category || 'local',
-            isPaidExpress: Boolean(t.isPaidExpress)
-          }))
+        ? source.trainTypes.map((t, i) => {
+            let category = t.category;
+            if (category !== 'local' && category !== 'express' && category !== 'paid_express') {
+              category = t.isPaidExpress ? 'paid_express' : 'express';
+            }
+            return {
+              id: t.id || `type-${i}`,
+              name: t.name || '種別',
+              shortName: t.shortName || (t.name || '種').slice(0, 2),
+              color: t.color || '#475569',
+              category,
+              isPaidExpress: category === 'paid_express'
+            };
+          })
         : [fallbackType];
 
       const rawLines = Array.isArray(source.lines) ? source.lines : (Array.isArray(source.routes) ? source.routes : []);
@@ -367,7 +389,7 @@
       links = migrated.links;
       cleanupOrphanReferences();
       if (!selectedEditLineId && lines.length > 0) selectedEditLineId = lines[0].id;
-      setMigrationLog(parsed ? '保存データを読み込みました（v2〜v6互換）。' : '空の状態で起動しました。', false);
+      setMigrationLog(parsed ? '保存データを読み込みました（v2〜v6.2互換）。' : '空の状態で起動しました。', false);
     }
 
     function cleanupOrphanReferences() {
@@ -436,16 +458,30 @@
     }
 
     function refreshAllViews() {
-      const stationCount = new Set(lines.flatMap(l => (l.stations || []).map(s => s.name))).size;
-      document.getElementById('global-stats-text').textContent = `${lines.length}路線 / ${stationCount}駅 / ${links.length}接続`;
-      document.getElementById('station-datalist').innerHTML = Array.from(new Set(lines.flatMap(l => (l.stations || []).map(s => s.name))))
-        .map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
-      renderPlaceLineSelect();
+      const allStations = Array.from(new Set(lines.flatMap(l => (l.stations || []).map(s => s.name)).filter(Boolean)));
+      document.getElementById('global-stats-text').textContent = `${lines.length}路線 / ${allStations.length}駅 / ${links.length}接続`;
+      document.getElementById('station-datalist').innerHTML = allStations.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      renderPlaceSelects(allStations);
       renderSearchResults();
       renderNetworkMap();
       renderNaviView();
       renderEditView();
       if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function renderPlaceSelects(allStations) {
+      const lineSel = document.getElementById('place-line-select');
+      if (lineSel) {
+        lineSel.innerHTML = lines.length
+          ? lines.map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.name)}</option>`).join('')
+          : `<option value="">路線なし</option>`;
+      }
+      const stSel = document.getElementById('place-station-select');
+      if (stSel) {
+        stSel.innerHTML = allStations.length
+          ? allStations.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')
+          : `<option value="">駅なし</option>`;
+      }
     }
 
     // ==================== ルート検索 ====================
@@ -479,12 +515,17 @@
       const queue = [{ station: from, lineId: null, path: [{ station: from, lineId: null, connType: null }], transfers: 0 }];
       const results = [];
       const visitedCount = new Map();
+      const seenSignatures = new Set();
 
       while (queue.length > 0 && results.length < 8) {
         const cur = queue.shift();
-        if (cur.path.length > 18) continue;
+        if (cur.path.length > 24) continue;
         if (cur.station === to) {
-          results.push(cur);
+          const sig = cur.path.map(p => `${p.lineId || ''}:${p.station}`).join('>');
+          if (!seenSignatures.has(sig)) {
+            seenSignatures.add(sig);
+            results.push(cur);
+          }
           continue;
         }
         const vKey = `${cur.station}|${cur.lineId || ''}`;
@@ -492,7 +533,6 @@
         if (vCnt >= 2) continue;
         visitedCount.set(vKey, vCnt + 1);
 
-        // 同一路線上の隣接駅
         lines.forEach(line => {
           if (cur.lineId && line.id !== cur.lineId) return;
           const idx = (line.stations || []).findIndex(s => s.name === cur.station);
@@ -509,7 +549,6 @@
           });
         });
 
-        // 明示的な接続リンクのみ
         links.forEach(lk => {
           let nextStation = null, nextLine = null;
           if (lk.stationA === cur.station && (!cur.lineId || lk.lineA === cur.lineId)) {
@@ -540,8 +579,14 @@
             segs.push({ lineId: step.lineId, stations: [r.path[i - 1].station, step.station], connType: step.connType });
           }
         }
+        const uniqueStations = [];
+        r.path.forEach(p => {
+          if (uniqueStations.length === 0 || uniqueStations[uniqueStations.length - 1] !== p.station) {
+            uniqueStations.push(p.station);
+          }
+        });
         const typeEval = evaluateTypesForRoute(segs);
-        return { ...r, segs, ...typeEval };
+        return { ...r, segs, stationCount: uniqueStations.length, ...typeEval };
       });
       renderSearchResults();
     }
@@ -558,6 +603,7 @@
           if (!line) { ok = false; return; }
           if (!(line.enabledTypes || []).includes(t.id)) { ok = false; return; }
           seg.stations.forEach((stName, idx) => {
+            if (seg.connType && idx === 0) return;
             const stObj = (line.stations || []).find(s => s.name === stName);
             const isEnd = idx === 0 || idx === seg.stations.length - 1;
             const doesStop = isEnd || t.category === 'local' || (stObj && (stObj.stopTypes || []).includes(t.id));
@@ -566,7 +612,7 @@
         });
         if (!ok) return;
         const entry = { type: t, stops };
-        if (t.isPaidExpress) paidCandidates.push(entry);
+        if (t.category === 'paid_express' || t.isPaidExpress) paidCandidates.push(entry);
         else normalCandidates.push(entry);
       });
 
@@ -600,7 +646,7 @@
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-black text-sm text-slate-900">候補 ${i + 1}（乗換目安 ${res.transfers}回）</div>
+              <div class="font-black text-sm text-slate-900">候補 ${i + 1}（${res.stationCount || res.path.length}駅・乗換目安 ${res.transfers}回）</div>
               <div class="flex gap-2">
                 <button type="button" onclick="highlightRoute(${i})" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">路線図で強調</button>
                 <button type="button" onclick="startNavi(${i})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">このルートで乗車する</button>
@@ -692,7 +738,7 @@
         if (b) b.classList.toggle('ring-2', t === tool);
       });
       const hints = {
-        move: '移動：駅をドラッグして移動できます。',
+        move: '移動：駅をドラッグして移動できます（単体/路線ごと・連動ON/OFF対応）。',
         pen: 'ペン描画：キャンバス上をなぞって離すと配置モーダルが開きます。',
         through: '直通設定：2つの駅を順にクリックして直通リンクを作成/解除します。',
         semi_through: '半直通設定：2つの駅を順にクリックして半直通リンクを作成/解除します。',
@@ -724,12 +770,6 @@
       renderNetworkMap();
     }
 
-    function renderPlaceLineSelect() {
-      const sel = document.getElementById('place-line-select');
-      if (!sel) return;
-      sel.innerHTML = lines.map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.name)}</option>`).join('');
-    }
-
     function placeExistingLineOnMap() {
       const lineId = document.getElementById('place-line-select').value;
       const line = getLineById(lineId);
@@ -741,6 +781,15 @@
       saveData();
       renderNetworkMap();
       showToast(`「${line.name}」を配置しました`);
+    }
+
+    function placeExistingStationOnMap() {
+      const name = document.getElementById('place-station-select').value;
+      if (!name) { showToast('駅がありません'); return; }
+      stationCoords[name] = { x: 140 + (Object.keys(stationCoords).length % 6) * 110, y: 140 + Math.floor(Object.keys(stationCoords).length / 6) * 110 };
+      saveData();
+      renderNetworkMap();
+      showToast(`駅「${name}」を配置しました`);
     }
 
     function confirmClearMapCanvas() {
@@ -755,78 +804,157 @@
 
     function applyDragDelta(stName, lineId, dx, dy) {
       if (!stationCoords[stName]) stationCoords[stName] = { x: 100, y: 100 };
-      if (moveScope === 'line') {
-        const line = getLineById(lineId);
-        if (line) {
-          (line.stations || []).forEach(st => {
-            if (!stationCoords[st.name]) stationCoords[st.name] = { x: 100, y: 100 };
-            stationCoords[st.name].x += dx;
-            stationCoords[st.name].y += dy;
-          });
-          return;
-        }
+      const line = getLineById(lineId);
+      if (moveScope === 'line' && line) {
+        (line.stations || []).forEach(st => {
+          if (!stationCoords[st.name]) stationCoords[st.name] = { x: 100, y: 100 };
+          stationCoords[st.name].x += dx;
+          stationCoords[st.name].y += dy;
+        });
+        return;
       }
       stationCoords[stName].x += dx;
       stationCoords[stName].y += dy;
-      if (linkedMoveEnabled) {
-        const line = getLineById(lineId);
-        if (line) {
-          const idx = (line.stations || []).findIndex(s => s.name === stName);
-          [idx - 1, idx + 1].forEach(nIdx => {
-            const nb = line.stations[nIdx];
-            if (nb && stationCoords[nb.name]) {
-              stationCoords[nb.name].x += dx * 0.45;
-              stationCoords[nb.name].y += dy * 0.45;
-            }
+      if (linkedMoveEnabled && line) {
+        const idx = (line.stations || []).findIndex(s => s.name === stName);
+        if (idx !== -1) {
+          [-1, 1].forEach(offset => {
+            const nb = line.stations[idx + offset];
+            if (!nb) return;
+            if (!stationCoords[nb.name]) stationCoords[nb.name] = { x: 100, y: 100 };
+            stationCoords[nb.name].x += dx * 0.45;
+            stationCoords[nb.name].y += dy * 0.45;
           });
         }
       }
+    }
+
+    function toggleLinkBetweenStations(lineA, stationA, lineB, stationB, linkType) {
+      if (!lineA || !lineB || !stationA || !stationB) return;
+      if (lineA === lineB && stationA === stationB) return;
+      const existingIdx = links.findIndex(lk =>
+        (lk.lineA === lineA && lk.stationA === stationA && lk.lineB === lineB && lk.stationB === stationB) ||
+        (lk.lineA === lineB && lk.stationA === stationB && lk.lineB === lineA && lk.stationB === stationA)
+      );
+      if (existingIdx !== -1) {
+        const cur = links[existingIdx];
+        if (cur.type === linkType) {
+          links.splice(existingIdx, 1);
+          showToast('接続リンクを解除しました');
+        } else {
+          cur.type = linkType;
+          showToast(`接続種別を「${connLabel(linkType).text}」に変更しました`);
+        }
+      } else {
+        links.push({ lineA, stationA, lineB, stationB, type: linkType });
+        showToast(`「${connLabel(linkType).text}」リンクを追加しました`);
+      }
+      saveData();
+      renderLinksList();
+      renderNetworkMap();
     }
 
     function handleEditStationClick(lineId, stName) {
       if (mapEditTool === 'ring') {
         const line = getLineById(lineId);
         if (!line) return;
-        if (!pendingRingStationA) {
+        if (!pendingRingLineId || pendingRingLineId !== lineId) {
           pendingRingLineId = lineId;
           pendingRingStationA = stName;
-          showToast(`環状設定：もう1駅をクリック（基準: ${stName}）`);
+          showToast(`環状設定：基準駅「${stName}」を選択しました。もう1駅をクリックしてください`);
           return;
         }
-        if (pendingRingLineId === lineId && pendingRingStationA !== stName) {
-          if (line.isRing && line.ringStations && line.ringStations.includes(pendingRingStationA) && line.ringStations.includes(stName)) {
-            line.isRing = false; line.ringStations = [];
-            showToast(`「${line.name}」の環状運転を解除しました`);
-          } else {
-            line.isRing = true; line.ringStations = [pendingRingStationA, stName];
-            showToast(`「${line.name}」を環状運転に設定しました`);
-          }
-          saveData(); refreshAllViews();
+        if (pendingRingStationA === stName) {
+          line.isRing = false;
+          line.ringStations = [];
+          pendingRingLineId = null;
+          pendingRingStationA = null;
+          saveData();
+          refreshAllViews();
+          showToast(`「${line.name}」の環状運転を解除しました`);
+          return;
         }
-        pendingRingLineId = null; pendingRingStationA = null;
+        line.isRing = true;
+        line.ringStations = [pendingRingStationA, stName];
+        pendingRingLineId = null;
+        pendingRingStationA = null;
+        saveData();
+        refreshAllViews();
+        showToast(`「${line.name}」を環状運転（${line.ringStations.join(' ⇄ ')}）に設定しました`);
         return;
       }
 
-      if (!pendingLinkSource) {
-        pendingLinkSource = { lineId, station: stName };
-        showToast(`接続元：${stName}（接続先駅をクリック）`);
-        return;
+      if (['through', 'semi_through', 'transfer'].includes(mapEditTool)) {
+        if (!pendingLinkSource) {
+          pendingLinkSource = { lineId, stationName: stName };
+          showToast(`接続元「${stName}」を選択しました。接続先の駅をクリックしてください`);
+          return;
+        }
+        const src = pendingLinkSource;
+        pendingLinkSource = null;
+        toggleLinkBetweenStations(src.lineId, src.stationName, lineId, stName, mapEditTool);
       }
-      if (pendingLinkSource.station === stName && pendingLinkSource.lineId === lineId) {
-        pendingLinkSource = null; return;
-      }
-      const existingIdx = links.findIndex(lk =>
-        (lk.lineA === pendingLinkSource.lineId && lk.stationA === pendingLinkSource.station && lk.lineB === lineId && lk.stationB === stName) ||
-        (lk.lineB === pendingLinkSource.lineId && lk.stationB === pendingLinkSource.station && lk.lineA === lineId && lk.stationA === stName)
-      );
-      if (existingIdx !== -1) {
-        links.splice(existingIdx, 1);
-        showToast('接続リンクを解除しました');
+    }
+
+    function startEditType(id) {
+      const t = trainTypes.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('edit-type-id').value = t.id;
+      document.getElementById('new-type-name').value = t.name;
+      document.getElementById('new-type-color').value = t.color;
+      const cat = t.category || (t.isPaidExpress ? 'paid_express' : 'express');
+      document.getElementById('new-type-category').value = cat;
+      document.getElementById('save-type-btn').textContent = '更新';
+      document.getElementById('cancel-edit-type-btn').classList.remove('hidden');
+    }
+
+    function resetTypeEditForm() {
+      document.getElementById('edit-type-id').value = '';
+      document.getElementById('new-type-name').value = '';
+      document.getElementById('new-type-color').value = '#d97706';
+      document.getElementById('new-type-category').value = 'express';
+      document.getElementById('save-type-btn').textContent = '追加';
+      document.getElementById('cancel-edit-type-btn').classList.add('hidden');
+    }
+
+    function addTrainType(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-type-id').value;
+      const name = document.getElementById('new-type-name').value.trim();
+      const color = document.getElementById('new-type-color').value;
+      const category = document.getElementById('new-type-category').value;
+      const isPaidExpress = category === 'paid_express';
+      if (!name) return;
+
+      if (editId) {
+        const target = trainTypes.find(t => t.id === editId);
+        if (target) {
+          target.name = name;
+          target.shortName = name.slice(0, 2);
+          target.color = color;
+          target.category = category;
+          target.isPaidExpress = isPaidExpress;
+        }
+        showToast(`種別「${name}」を更新しました`);
       } else {
-        links.push({ lineA: pendingLinkSource.lineId, stationA: pendingLinkSource.station, lineB: lineId, stationB: stName, type: mapEditTool });
-        showToast(`${connLabel(mapEditTool).text}リンクを設定しました`);
+        const nt = { id: 'type-' + Date.now(), name, shortName: name.slice(0, 2), color, category, isPaidExpress };
+        trainTypes.push(nt);
+        lines.forEach(l => { if (!l.enabledTypes.includes(nt.id)) l.enabledTypes.push(nt.id); });
+        showToast(`種別「${name}」を追加しました`);
       }
-      pendingLinkSource = null;
+      resetTypeEditForm();
+      saveData(); refreshAllViews();
+    }
+
+    function toggleLineEnabledType(lineId, typeId) {
+      const line = getLineById(lineId);
+      if (!line) return;
+      line.enabledTypes = Array.isArray(line.enabledTypes) ? line.enabledTypes : [];
+      if (line.enabledTypes.includes(typeId)) {
+        line.enabledTypes = line.enabledTypes.filter(id => id !== typeId);
+      } else {
+        line.enabledTypes.push(typeId);
+      }
       saveData(); refreshAllViews();
     }
 
@@ -930,7 +1058,6 @@
 
       let g = `<g id="map-vp" transform="translate(${mapPanX}, ${mapPanY}) scale(${mapZoom})">`;
 
-      // 路線ライン
       lines.forEach(line => {
         const pts = (line.stations || []).map(s => ({ name: s.name, coord: stationCoords[s.name] })).filter(x => x.coord);
         if (pts.length >= 2) {
@@ -947,7 +1074,6 @@
         }
       });
 
-      // 接続リンク
       links.forEach(lk => {
         const cA = stationCoords[lk.stationA];
         const cB = stationCoords[lk.stationB];
@@ -957,7 +1083,6 @@
         g += `<line x1="${cA.x}" y1="${cA.y}" x2="${cB.x}" y2="${cB.y}" stroke="${color}" stroke-width="3" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
       });
 
-      // 駅ノード
       lines.forEach(line => {
         (line.stations || []).forEach((st, idx) => {
           const c = stationCoords[st.name];
@@ -969,7 +1094,6 @@
         });
       });
 
-      // ペン描画ガイド線
       if (penStrokePoints.length >= 2) {
         const pd = penStrokePoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
         g += `<path d="${pd}" fill="none" stroke="#ec4899" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
@@ -1079,11 +1203,19 @@
 
     // ==================== 編集タブ ====================
     function addNewLine() {
-      const name = prompt('新しい路線名を入力してください', `路線 ${lines.length + 1}`);
-      if (!name || !name.trim()) return;
+      document.getElementById('new-line-name-input').value = `路線 ${lines.length + 1}`;
+      document.getElementById('line-name-modal').classList.remove('hidden');
+    }
+    function closeLineNameModal() {
+      document.getElementById('line-name-modal').classList.add('hidden');
+    }
+    function submitNewLineModal() {
+      const name = document.getElementById('new-line-name-input').value.trim();
+      closeLineNameModal();
+      if (!name) return;
       const newLine = {
         id: 'line-' + Date.now(),
-        name: name.trim(),
+        name,
         code: 'L',
         color: '#0284c7',
         enabledTypes: trainTypes.map(t => t.id),
@@ -1094,6 +1226,7 @@
       lines.push(newLine);
       selectedEditLineId = newLine.id;
       saveData(); refreshAllViews();
+      showToast(`路線「${name}」を作成しました`);
     }
 
     function confirmDeleteLine(id) {
@@ -1105,20 +1238,6 @@
         saveData(); refreshAllViews();
         showToast(`路線「${l.name}」を削除しました`, '路線削除');
       });
-    }
-
-    function addTrainType(e) {
-      e.preventDefault();
-      const name = document.getElementById('new-type-name').value.trim();
-      const color = document.getElementById('new-type-color').value;
-      const isPaidExpress = document.getElementById('new-type-paid').checked;
-      if (!name) return;
-      const nt = { id: 'type-' + Date.now(), name, shortName: name.slice(0, 2), color, category: 'express', isPaidExpress };
-      trainTypes.push(nt);
-      lines.forEach(l => { if (!l.enabledTypes.includes(nt.id)) l.enabledTypes.push(nt.id); });
-      document.getElementById('new-type-name').value = '';
-      document.getElementById('new-type-paid').checked = false;
-      saveData(); refreshAllViews();
     }
 
     function deleteTypeMaster(id) {
@@ -1208,13 +1327,13 @@
               <span class="text-slate-400">⇄</span>
               <span class="font-bold text-slate-900">[${escapeHtml(lB)}] ${escapeHtml(lk.stationB)}</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <select data-action="change-link-type" data-index="${i}" class="px-2 py-1 rounded border border-slate-300 bg-white font-bold text-[11px]">
+            <div class="flex items-center gap-2">
+              <select data-action="change-link-type" data-index="${i}" class="px-2 py-1 rounded border border-slate-300 bg-white font-bold">
                 <option value="through" ${lk.type === 'through' ? 'selected' : ''}>直通</option>
                 <option value="semi_through" ${lk.type === 'semi_through' ? 'selected' : ''}>半直通</option>
                 <option value="transfer" ${lk.type === 'transfer' ? 'selected' : ''}>乗換</option>
               </select>
-              <button type="button" data-action="delete-link" data-index="${i}" class="p-1.5 rounded bg-white border border-slate-200 hover:bg-rose-50 text-rose-500">削除</button>
+              <button type="button" data-action="delete-link" data-index="${i}" class="px-2.5 py-1 rounded bg-rose-100 text-rose-700 font-bold">削除</button>
             </div>
           </div>
         `;
@@ -1223,24 +1342,36 @@
 
     function renderEditView() {
       document.getElementById('edit-line-list').innerHTML = lines.map(l => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${l.id === selectedEditLineId ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-800 border-slate-200'}">
-          <button type="button" onclick="selectedEditLineId='${l.id}'; refreshAllViews();" class="flex items-center gap-2 flex-1 text-left text-xs font-bold truncate">
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${l.id === selectedEditLineId ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-800 border-slate-200'} text-xs">
+          <button type="button" onclick="selectedEditLineId='${l.id}'; refreshAllViews();" class="flex items-center gap-2 font-bold truncate flex-1 text-left">
             <span class="w-3 h-3 rounded-full shrink-0" style="background:${l.color}"></span>
             <span class="truncate">${escapeHtml(l.name)}</span>
           </button>
-          <button type="button" onclick="confirmDeleteLine('${l.id}')" class="px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold">削除</button>
-        </div>
-      `).join('') || `<div class="text-xs text-slate-400 text-center py-4">路線がありません</div>`;
-
-      document.getElementById('edit-types-list').innerHTML = trainTypes.map(t => `
-        <div class="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-white font-bold" style="background:${t.color}">${escapeHtml(t.name)}</span>
-            ${t.isPaidExpress ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-black text-[10px]">有料優等</span>' : ''}
-          </div>
-          ${trainTypes.length > 1 ? `<button type="button" onclick="deleteTypeMaster('${t.id}')" class="text-rose-600 font-bold text-[11px]">削除</button>` : ''}
+          <button type="button" onclick="confirmDeleteLine('${l.id}')" class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-[11px] shrink-0">削除</button>
         </div>
       `).join('');
+
+      document.getElementById('edit-types-list').innerHTML = trainTypes.map(t => {
+        const cat = t.category || (t.isPaidExpress ? 'paid_express' : 'express');
+        const catLabel = cat === 'local' ? '各駅停車種別' : cat === 'paid_express' ? '有料優等種別' : '優等種別';
+        const catCls = cat === 'paid_express'
+          ? 'bg-amber-100 text-amber-800 border border-amber-300'
+          : cat === 'local'
+            ? 'bg-slate-200 text-slate-700'
+            : 'bg-sky-100 text-sky-800';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded text-white font-bold shrink-0" style="background:${t.color}">${escapeHtml(t.name)}</span>
+              <span class="px-1.5 py-0.5 rounded font-black text-[10px] shrink-0 ${catCls}">${catLabel}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="startEditType('${t.id}')" class="text-indigo-600 font-bold text-[11px]">編集</button>
+              ${trainTypes.length > 1 ? `<button type="button" onclick="deleteTypeMaster('${t.id}')" class="text-rose-600 font-bold text-[11px]">削除</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
 
       const detail = document.getElementById('edit-line-detail');
       const line = getLineById(selectedEditLineId);
@@ -1254,7 +1385,18 @@
               <input type="color" value="${line.color}" onchange="getLineById('${line.id}').color=this.value; saveData(); refreshAllViews();" class="w-8 h-8 rounded border cursor-pointer">
               <input type="text" value="${escapeHtml(line.name)}" onchange="getLineById('${line.id}').name=this.value.trim(); saveData(); refreshAllViews();" class="font-black text-base border-b border-slate-300 px-1">
             </div>
-            <span class="text-xs font-bold text-slate-500">${line.isRing ? `環状運転中 (${(line.ringStations || []).join(' ⇄ ')})` : '非環状'}</span>
+            <span class="text-xs font-bold text-slate-500">${(line.stations || []).length}駅${line.isRing ? `・環状 (${(line.ringStations || []).join(' ⇄ ')})` : ''}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <span class="text-[11px] font-black text-slate-600 mr-1">路線で使用する種別（未使用種別も設定可）：</span>
+            ${trainTypes.map(t => {
+              const on = (line.enabledTypes || []).includes(t.id);
+              return `
+                <button type="button" onclick="toggleLineEnabledType('${line.id}', '${t.id}')" class="px-2 py-0.5 rounded-full text-[11px] font-bold border transition ${on ? 'text-white border-transparent' : 'bg-white text-slate-400 border-slate-300'}" style="${on ? `background:${t.color}` : ''}">
+                  ${on ? '✓' : '＋'} ${escapeHtml(t.name)}
+                </button>
+              `;
+            }).join('')}
           </div>
           <div class="space-y-2">
             <textarea id="edit-bulk-stations" rows="2" placeholder="駅を一括追加（改行・カンマ区切り）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
@@ -1272,7 +1414,9 @@
               <tbody>
                 ${(line.stations || []).map((st, idx) => `
                   <tr class="border-b">
-                    <td class="p-2 font-bold">${escapeHtml(st.name)}</td>
+                    <td class="p-2 font-bold">
+                      <input type="text" value="${escapeHtml(st.name)}" onchange="getLineById('${line.id}').stations[${idx}].name=this.value.trim(); saveData(); refreshAllViews();" class="w-full max-w-[160px] bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none">
+                    </td>
                     ${enabledTypes.map(t => {
                       const on = (st.stopTypes || []).includes(t.id);
                       return `<td class="p-2 text-center"><button type="button" onclick="toggleStationStopType(${idx}, '${t.id}')" class="px-2 py-0.5 rounded font-bold ${on ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-400'}">${on ? '●' : '│'}</button></td>`;
@@ -1294,7 +1438,7 @@
 
     // ==================== JSON / 全削除 / 確認モーダル ====================
     function exportJson() {
-      const blob = new Blob([JSON.stringify({ app: 'RouteNavi Custom v6.1', data: { trainTypes, lines, stationCoords, links } }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'RouteNavi Custom v6.2', data: { trainTypes, lines, stationCoords, links } }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = 'routenavi_v6_backup.json'; a.click();
